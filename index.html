@@ -1,0 +1,951 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Akhil Joji | Web & Mobile Developer</title>
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>👨‍💻</text></svg>">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Space+Grotesk:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Outfit', 'sans-serif'],
+                        heading: ['Space Grotesk', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            dark: '#0f172a',
+                            primary: '#3b82f6',
+                            accent: '#8b5cf6',
+                        }
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'drift': 'drift 10s ease-in-out infinite',
+                        'spin-slow': 'spin 12s linear infinite',
+                        'pulse-glow': 'pulseGlow 4s ease-in-out infinite',
+                        'morph': 'morph 8s ease-in-out infinite',
+                        'fade-in-up': 'fadeInUp 0.8s ease-out forwards',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-20px)' },
+                        },
+                        drift: {
+                            '0%, 100%': { transform: 'translate(0, 0)' },
+                            '50%': { transform: 'translate(30px, 15px)' },
+                        },
+                        pulseGlow: {
+                            '0%, 100%': { opacity: '0.4', transform: 'scale(1)' },
+                            '50%': { opacity: '0.7', transform: 'scale(1.1)' },
+                        },
+                        morph: {
+                            '0%, 100%': { 'border-radius': '50% 50% 50% 50%' },
+                            '25%': { 'border-radius': '30% 70% 70% 30% / 30% 30% 70% 70%' },
+                            '50%': { 'border-radius': '70% 30% 30% 70% / 70% 70% 30% 30%' },
+                        },
+                        fadeInUp: {
+                            '0%': { opacity: '0', transform: 'translateY(20px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        },
+                        'card-float': {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="bg-brand-dark text-white overflow-x-hidden antialiased selection:bg-brand-primary selection:text-white">
+
+    <!-- Scroll Progress Bar -->
+    <div id="scroll-progress" class="fixed top-0 left-0 h-1 bg-gradient-to-r from-blue-400 via-purple-500 to-pink-500 z-[100] transition-all duration-300 w-0"></div>
+
+    <!-- Navbar -->
+    <nav class="fixed w-full z-50 transition-all duration-300 backdrop-blur-md bg-brand-dark/80 border-b border-white/10"
+        id="navbar">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="#"
+                class="flex items-center gap-3 text-2xl font-bold font-heading tracking-tighter bg-clip-text text-transparent bg-gradient-to-r from-blue-400 to-purple-500">
+                <img src="photo-removebg-preview.png" alt="AJ"
+                    class="w-8 h-8 rounded-full border border-white/20 object-cover">
+                AJ.
+            </a>
+
+            <div class="hidden md:flex space-x-8 text-sm font-medium text-gray-300">
+                <a href="#home" class="hover:text-white transition-colors">Home</a>
+                <a href="#about" class="hover:text-white transition-colors">About Me</a>
+                <a href="#experience" class="hover:text-white transition-colors">Experience</a>
+                <a href="#projects" class="hover:text-white transition-colors">My Projects</a>
+                <a href="#contact" class="hover:text-white transition-colors">Contact</a>
+            </div>
+
+            <button class="md:hidden text-white">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+                    stroke="currentColor" class="w-6 h-6">
+                    <path stroke-linecap="round" stroke-linejoin="round"
+                        d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
+                </svg>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="min-h-screen flex items-center justify-center relative overflow-hidden pt-20">
+        <!-- Background Elements -->
+        <div class="absolute top-0 left-0 w-full h-full overflow-hidden -z-10">
+            <div class="absolute top-1/4 left-1/4 w-96 h-96 bg-brand-primary/20 rounded-full blur-3xl animate-morph">
+            </div>
+            <div class="absolute bottom-1/4 right-1/4 w-96 h-96 bg-brand-accent/20 rounded-full blur-3xl animate-morph"
+                style="animation-delay: 2s;"></div>
+            <div class="absolute top-10 right-10 w-24 h-24 border border-white/5 rounded-2xl animate-spin-slow"></div>
+        </div>
+
+        <div
+            class="max-w-7xl mx-auto px-6 z-10 flex flex-col md:flex-row-reverse items-center justify-between gap-12 text-center md:text-left">
+            <!-- Hero Image -->
+            <div
+                class="md:w-2/5 flex justify-center md:justify-end opacity-0 animate-[fadeInUp_0.8s_ease-out_forwards]">
+                <div class="hero-photo-container">
+                    <!-- Spinning ring outer -->
+                    <div class="hero-ring hero-ring-outer"></div>
+                    <!-- Spinning ring inner -->
+                    <div class="hero-ring hero-ring-inner"></div>
+                    <!-- Radial spotlight glow -->
+                    <div class="hero-spotlight"></div>
+                    <!-- The photo itself -->
+                    <div class="hero-photo-frame">
+                        <img src="photo-removebg-preview.png" alt="Akhil Joji" class="hero-photo animate-float">
+                        <!-- Bottom gradient fade -->
+                        <div class="hero-photo-fade"></div>
+                    </div>
+                    <!-- Floating badge: Python -->
+                    <div class="hero-badge hero-badge-tl">
+                        <span class="hero-badge-dot" style="background:#3b82f6"></span>
+                        Python
+                    </div>
+                    <!-- Floating badge: React Native -->
+                    <div class="hero-badge hero-badge-br">
+                        <span class="hero-badge-dot" style="background:#8b5cf6"></span>
+                        React Native
+                    </div>
+                    <!-- Floating badge: Django -->
+                    <div class="hero-badge hero-badge-tr">
+                        <span class="hero-badge-dot" style="background:#10b981"></span>
+                        Django
+                    </div>
+                    <!-- Decorative corner dots -->
+                    <div class="hero-dot hero-dot-tl"></div>
+                    <div class="hero-dot hero-dot-br"></div>
+                </div>
+            </div>
+
+            <div class="md:w-3/5">
+                <h1
+                    class="text-5xl md:text-7xl font-bold font-heading mb-6 leading-tight tracking-tight opacity-0 animate-[fadeInUp_0.8s_ease-out_0.2s_forwards]">
+                    Hi, I’m <span
+                        class="bg-clip-text text-transparent bg-gradient-to-r from-blue-400 via-purple-500 to-pink-500">Akhil
+                        Joji</span> <span class="inline-block animate-wiggle origin-bottom-right">👋</span>
+                </h1>
+
+                <h2 class="text-2xl md:text-3xl text-gray-400 font-light mb-8 opacity-0 animate-[fadeInUp_0.8s_ease-out_0.4s_forwards] h-[60px] md:h-auto">
+                    <span id="typing-text"></span><span class="animate-pulse">|</span>
+                </h2>
+
+                <p
+                    class="max-w-2xl mx-auto md:mx-0 text-lg text-gray-400 leading-relaxed mb-10 opacity-0 animate-[fadeInUp_0.8s_ease-out_0.6s_forwards]">
+                    As a developer with a strong interest in software development and hands-on experience in
+                    <span class="text-white font-medium">Python</span>, <span
+                        class="text-white font-medium">Django</span>,
+                    and <span class="text-white font-medium">full-stack web technologies</span>,<span
+                        class="text-white font-medium">React Native Cross platform Application</span>. Enjoy building
+                    practical applications,
+                    solving problems through code, and continuously learning new technologies.
+                    Seeking an entry-level opportunity to apply technical skills, gain real-world experience,
+                    and grow as a developer while contributing to meaningful projects.
+                </p>
+
+                <div
+                    class="flex flex-col md:flex-row gap-4 justify-center md:justify-start items-center opacity-0 animate-[fadeInUp_0.8s_ease-out_0.8s_forwards]">
+                    <a href="#projects"
+                        class="px-8 py-4 bg-white text-brand-dark font-bold rounded-full hover:bg-gray-200 transition-all transform hover:scale-105 shadow-lg shadow-white/10">
+                        View My Work
+                    </a>
+                    <a href="#contact"
+                        class="px-8 py-4 bg-transparent border border-white/20 text-white font-medium rounded-full hover:bg-white/10 transition-all">
+                        Contact Me
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about"
+        class="min-h-screen relative overflow-hidden flex items-center bg-brand-dark py-24 scroll-mt-20 reveal">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="flex flex-col md:flex-row gap-16 items-center">
+                <!-- Text Content -->
+                <div class="md:w-1/2">
+                    <h2 class="text-sm font-medium text-brand-primary tracking-widest uppercase mb-4">About Me</h2>
+                    <h3 class="text-3xl md:text-5xl font-bold font-heading mb-8 leading-tight">
+                        Turning Concepts into <br> <span class="text-gray-400">Working Solutions.</span>
+                    </h3>
+
+                    <div class="space-y-6 text-lg text-gray-400 leading-relaxed">
+                        <p>
+                            I am an <span class="text-white font-medium">MCA student</span> passionate about
+                            building
+                            practical software solutions.
+                            My interest lies in <span class="text-white">system-based applications</span>, <span
+                                class="text-white">mobile development</span>, and
+                            projects that directly impact users in real life.
+                        </p>
+                        <p>
+                            I enjoy turning ideas into functional applications and continuously enhancing my technical
+                            and problem-solving skills.
+                        </p>
+                    </div>
+
+                    <div class="mt-10 grid grid-cols-2 gap-8">
+                        <div>
+                            <h4 class="text-4xl font-bold text-white mb-2">3+</h4>
+                            <p class="text-gray-500 text-sm uppercase tracking-wide">Years Coding</p>
+                        </div>
+                        <div>
+                            <h4 class="text-4xl font-bold text-white mb-2">15+</h4>
+                            <p class="text-gray-500 text-sm uppercase tracking-wide">Projects Built</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Skills Card -->
+                <div class="md:w-1/2 relative">
+                    <div
+                        class="relative z-10 glass-card rounded-2xl p-8 transform rotate-3 hover:rotate-0 transition-transform duration-500">
+                        <div class="absolute -top-10 -right-10 w-32 h-32 bg-brand-primary/30 rounded-full blur-2xl">
+                        </div>
+                        <div class="absolute -bottom-10 -left-10 w-32 h-32 bg-brand-accent/30 rounded-full blur-2xl">
+                        </div>
+
+                        <h4 class="text-xl font-bold text-white mb-6 relative">Skills & Tools</h4>
+
+                        <div class="space-y-5 relative">
+                            <!-- Programming & Development -->
+                            <div>
+                                <p class="text-brand-primary font-semibold text-sm uppercase tracking-wide mb-3">Programming & Development</p>
+                                <div class="space-y-4 mb-4">
+                                    <div class="group">
+                                        <div class="flex justify-between text-xs mb-1">
+                                            <span class="text-gray-300">Python / Django</span>
+                                            <span class="text-blue-400">95%</span>
+                                        </div>
+                                        <div class="h-1.5 w-full bg-white/5 rounded-full overflow-hidden">
+                                            <div class="h-full bg-blue-500 rounded-full transition-all duration-1000 group-hover:bg-blue-400" style="width: 95%"></div>
+                                        </div>
+                                    </div>
+                                    <div class="group">
+                                        <div class="flex justify-between text-xs mb-1">
+                                            <span class="text-gray-300">React Native</span>
+                                            <span class="text-purple-400">90%</span>
+                                        </div>
+                                        <div class="h-1.5 w-full bg-white/5 rounded-full overflow-hidden">
+                                            <div class="h-full bg-purple-500 rounded-full transition-all duration-1000 group-hover:bg-purple-400" style="width: 90%"></div>
+                                        </div>
+                                    </div>
+                                    <div class="group">
+                                        <div class="flex justify-between text-xs mb-1">
+                                            <span class="text-gray-300">JavaScript / TypeScript</span>
+                                            <span class="text-yellow-400">85%</span>
+                                        </div>
+                                        <div class="h-1.5 w-full bg-white/5 rounded-full overflow-hidden">
+                                            <div class="h-full bg-yellow-500 rounded-full transition-all duration-1000 group-hover:bg-yellow-400" style="width: 85%"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="flex flex-wrap gap-2">
+                                    <span class="px-3 py-1 bg-blue-500/10 text-blue-300/80 rounded-lg text-[10px] uppercase font-bold tracking-wider border border-blue-500/20">PHP</span>
+                                    <span class="px-3 py-1 bg-blue-500/10 text-blue-300/80 rounded-lg text-[10px] uppercase font-bold tracking-wider border border-blue-500/20">SQL</span>
+                                </div>
+                            </div>
+
+                            <!-- Frameworks & Concepts -->
+                            <div>
+                                <p class="text-purple-400 font-semibold text-sm uppercase tracking-wide mb-2">Frameworks & Concepts</p>
+                                <div class="flex flex-wrap gap-2">
+                                    <span class="px-3 py-1 bg-purple-500/10 text-purple-300/80 rounded-lg text-[10px] uppercase font-bold tracking-wider border border-purple-500/20">Django</span>
+                                    <span class="px-3 py-1 bg-purple-500/10 text-purple-300/80 rounded-lg text-[10px] uppercase font-bold tracking-wider border border-purple-500/20">REST APIs</span>
+                                </div>
+                            </div>
+
+                            <!-- Tools & Platforms -->
+                            <div>
+                                <p class="text-green-400 font-semibold text-sm uppercase tracking-wide mb-2">Tools & Platforms</p>
+                                <div class="flex flex-wrap gap-2">
+                                    <span class="px-3 py-1 bg-green-500/10 text-green-300/80 rounded-lg text-[10px] uppercase font-bold tracking-wider border border-green-500/20">VS Code</span>
+                                    <span class="px-3 py-1 bg-green-500/10 text-green-300/80 rounded-lg text-[10px] uppercase font-bold tracking-wider border border-green-500/20">Git & GitHub</span>
+                                    <span class="px-3 py-1 bg-green-500/10 text-green-300/80 rounded-lg text-[10px] uppercase font-bold tracking-wider border border-green-500/20">Firebase</span>
+                                </div>
+                            </div>
+
+                            <!-- Areas of Interest -->
+                            <div>
+                                <p class="text-orange-400 font-semibold text-sm uppercase tracking-wide mb-2">Areas of Interest</p>
+                                <div class="flex flex-wrap gap-2">
+                                    <span class="px-3 py-1 bg-orange-500/10 text-orange-300/80 rounded-lg text-[10px] uppercase font-bold tracking-wider border border-orange-500/20">System Design</span>
+                                    <span class="px-3 py-1 bg-orange-500/10 text-orange-300/80 rounded-lg text-[10px] uppercase font-bold tracking-wider border border-orange-500/20">Data Analytics</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Education Section -->
+    <section id="education"
+        class="min-h-screen py-24 relative overflow-hidden flex items-center bg-brand-dark scroll-mt-20 reveal">
+        <div class="max-w-5xl mx-auto px-6 w-full">
+            <div class="text-center mb-16">
+                <h2 class="text-sm font-medium text-brand-primary tracking-widest uppercase mb-4">Background</h2>
+                <h3 class="text-4xl md:text-6xl font-bold font-heading mb-6">Educational Foundation</h3>
+                <p class="text-gray-400 max-w-2xl mx-auto">Building a strong foundation in computer applications and
+                    software development.</p>
+            </div>
+
+            <div class="space-y-8 relative">
+                <!-- Timeline line -->
+                <div
+                    class="absolute left-8 top-0 bottom-0 w-0.5 bg-gradient-to-b from-brand-primary via-brand-accent to-transparent hidden md:block">
+                </div>
+
+                <!-- MCA (Current) -->
+                <div class="relative pl-0 md:pl-20 group">
+                    <div
+                        class="absolute left-6 top-6 w-4 h-4 bg-brand-primary rounded-full ring-4 ring-brand-primary/20 hidden md:block group-hover:scale-125 transition-transform">
+                    </div>
+
+                    <div
+                        class="glass-card rounded-2xl p-8 hover:border-brand-primary/50 transition-all duration-300 hover:scale-105">
+                        <div class="flex flex-col md:flex-row md:items-center md:justify-between mb-4">
+                            <div>
+                                <h4 class="text-2xl font-bold text-white mb-2">Master of Computer Applications (MCA)
+                                </h4>
+                                <p class="text-brand-primary font-medium text-lg">Mangalam College Of Engineering</p>
+                            </div>
+                            <div class="mt-2 md:mt-0">
+                                <span
+                                    class="inline-block px-4 py-2 bg-brand-primary/20 text-brand-primary rounded-full text-sm font-semibold">
+                                    2024 - Present
+                                </span>
+                            </div>
+                        </div>
+                        <p class="text-gray-400">Currently pursuing advanced studies in computer applications with focus
+                            on software development, system design, and emerging technologies.</p>
+                    </div>
+                </div>
+
+                <!-- BCA -->
+                <div class="relative pl-0 md:pl-20 group">
+                    <div
+                        class="absolute left-6 top-6 w-4 h-4 bg-brand-accent rounded-full ring-4 ring-brand-accent/20 hidden md:block group-hover:scale-125 transition-transform">
+                    </div>
+
+                    <div
+                        class="glass-card rounded-2xl p-8 hover:border-brand-accent/50 transition-all duration-300 hover:scale-105">
+                        <div class="flex flex-col md:flex-row md:items-center md:justify-between mb-4">
+                            <div>
+                                <h4 class="text-2xl font-bold text-white mb-2">Bachelor of Computer Applications (BCA)
+                                </h4>
+                                <p class="text-brand-accent font-medium text-lg">BVM College Cherpunkal</p>
+                            </div>
+                            <div class="mt-2 md:mt-0">
+                                <span
+                                    class="inline-block px-4 py-2 bg-brand-accent/20 text-brand-accent rounded-full text-sm font-semibold">
+                                    2020 - 2024
+                                </span>
+                            </div>
+                        </div>
+                        <p class="text-gray-400">Completed undergraduate degree with comprehensive training in
+                            programming, database management, and software engineering fundamentals.</p>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Learning Journey -->
+            <div class="mt-12">
+                <div class="glass-card rounded-2xl p-8 transition-all duration-300">
+                    <h4 class="text-2xl font-bold text-white mb-6 flex items-center gap-3">
+                        <span class="text-3xl">🚀</span>
+                        Learning Journey
+                    </h4>
+                    <div class="grid md:grid-cols-2 gap-4">
+                        <div class="flex items-start gap-3">
+                            <span class="text-brand-primary text-xl">•</span>
+                            <p class="text-gray-300">Built academic and real-world projects during BCA and MCA.</p>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <span class="text-brand-primary text-xl">•</span>
+                            <p class="text-gray-300">Transitioned from web-based systems to mobile applications.</p>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <span class="text-brand-accent text-xl">•</span>
+                            <p class="text-gray-300">Gained experience in system architecture and documentation.</p>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <span class="text-brand-accent text-xl">•</span>
+                            <p class="text-gray-300">Continuously learning modern development practices.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Currently Working On -->
+            <div class="mt-8">
+                <div class="glass-card rounded-2xl p-8 hover:border-brand-primary/40 transition-all duration-300">
+                    <h4 class="text-2xl font-bold text-white mb-6 flex items-center gap-3">
+                        <span class="text-3xl">⚡</span>
+                        Currently Working On
+                    </h4>
+                    <div class="space-y-3">
+                        <div class="flex items-start gap-3">
+                            <span class="text-brand-primary text-xl">→</span>
+                            <p class="text-gray-300">Building the N3 Bakers mobile application</p>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <span class="text-brand-primary text-xl">→</span>
+                            <p class="text-gray-300">Exploring data analytics fundamentals</p>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <span class="text-brand-primary text-xl">→</span>
+                            <p class="text-gray-300">Improving mobile UI/UX design skills</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section id="experience"
+        class="min-h-screen py-24 relative overflow-hidden flex items-center bg-brand-dark scroll-mt-20 reveal">
+        <div class="max-w-5xl mx-auto px-6 w-full">
+            <div class="text-center mb-16">
+                <h2 class="text-sm font-medium text-brand-primary tracking-widest uppercase mb-4">Work Experience</h2>
+                <h3 class="text-4xl md:text-6xl font-bold font-heading mb-6">Professional Path</h3>
+                <p class="text-gray-400 max-w-2xl mx-auto">Applying technical skills in professional environments to
+                    solve complex development challenges.</p>
+            </div>
+
+            <div class="space-y-8">
+                <!-- Current Role -->
+                <div class="relative group">
+                    <div
+                        class="absolute -inset-0.5 bg-gradient-to-r from-brand-primary to-brand-accent rounded-2xl blur opacity-20 group-hover:opacity-40 transition duration-1000 group-hover:duration-200">
+                    </div>
+                    <div
+                        class="relative bg-brand-dark border border-white/10 rounded-2xl p-8 hover:border-brand-primary/50 transition-all duration-300">
+                        <div class="flex flex-col md:flex-row md:items-center md:justify-between mb-6">
+                            <div>
+                                <h4 class="text-2xl font-bold text-white mb-2">Python Full Stack Developer Intern</h4>
+                                <p class="text-brand-primary font-medium text-lg">Current Role</p>
+                            </div>
+                            <div class="mt-2 md:mt-0">
+                                <span
+                                    class="inline-block px-4 py-2 bg-brand-primary/20 text-brand-primary rounded-full text-sm font-semibold">
+                                    2024 - Present
+                                </span>
+                            </div>
+                        </div>
+
+                        <div class="grid md:grid-cols-2 gap-8">
+                            <div class="space-y-4">
+                                <h5 class="text-white font-semibold flex items-center gap-2">
+                                    <span class="w-2 h-2 bg-brand-primary rounded-full"></span>
+                                    Key Responsibilities
+                                </h5>
+                                <ul class="space-y-3 text-gray-400">
+                                    <li class="flex items-start gap-3">
+                                        <span class="text-brand-primary mt-1">▹</span>
+                                        <span>Developing and maintaining full-stack web applications using Python and
+                                            modern frameworks.</span>
+                                    </li>
+                                    <li class="flex items-start gap-3">
+                                        <span class="text-brand-primary mt-1">▹</span>
+                                        <span>Collaborating with team members to design and implement RESTful
+                                            APIs.</span>
+                                    </li>
+                                    <li class="flex items-start gap-3">
+                                        <span class="text-brand-primary mt-1">▹</span>
+                                        <span>Focusing on writing clean, scalable, and efficient code.</span>
+                                    </li>
+                                </ul>
+                            </div>
+                            <div class="space-y-4">
+                                <h5 class="text-white font-semibold flex items-center gap-2">
+                                    <span class="w-2 h-2 bg-brand-accent rounded-full"></span>
+                                    Skills Applied
+                                </h5>
+                                <div class="flex flex-wrap gap-2">
+                                    <span
+                                        class="px-3 py-1 bg-white/5 border border-white/10 rounded-lg text-sm text-gray-300">Python</span>
+                                    <span
+                                        class="px-3 py-1 bg-white/5 border border-white/10 rounded-lg text-sm text-gray-300">Django</span>
+                                    <span
+                                        class="px-3 py-1 bg-white/5 border border-white/10 rounded-lg text-sm text-gray-300">REST
+                                        APIs</span>
+                                    <span
+                                        class="px-3 py-1 bg-white/5 border border-white/10 rounded-lg text-sm text-gray-300">System
+                                        Design</span>
+                                    <span
+                                        class="px-3 py-1 bg-white/5 border border-white/10 rounded-lg text-sm text-gray-300">Frontend
+                                        Dev</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="py-24 relative overflow-hidden bg-brand-dark/95 scroll-mt-20 reveal">
+        <!-- Background Elements for Projects -->
+        <div class="absolute inset-0 overflow-hidden pointer-events-none -z-10">
+            <div class="absolute top-40 right-[5%] w-72 h-72 bg-blue-600/5 rounded-full blur-[100px] animate-pulse-glow"></div>
+            <div class="absolute bottom-40 left-[5%] w-72 h-72 bg-purple-600/5 rounded-full blur-[100px] animate-pulse-glow" style="animation-delay: 2s"></div>
+            <!-- Floating particles -->
+            <div class="absolute top-1/4 left-1/4 w-2 h-2 bg-blue-400 rounded-full animate-float"></div>
+            <div class="absolute top-1/3 right-1/4 w-3 h-3 bg-purple-400 rounded-full animate-float" style="animation-delay: 1s"></div>
+            <div class="absolute bottom-1/4 left-1/2 w-2 h-2 bg-blue-400 rounded-full animate-float" style="animation-delay: 2s"></div>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-6 w-full">
+            <div class="text-center mb-16">
+                <h2 class="text-sm font-medium text-brand-primary tracking-widest uppercase mb-4">Featured Project</h2>
+                <h3 class="text-4xl md:text-6xl font-bold font-heading mb-6">N3 Bakers</h3>
+                <p class="text-gray-400 max-w-2xl mx-auto">A full-stack cross-platform mobile application for bakery management — ordering, inventory, notifications &amp; analytics.</p>
+            </div>
+
+            <!-- Hero Project Card -->
+            <div class="relative group mb-12">
+                <div class="absolute -inset-1 bg-gradient-to-r from-orange-500 via-amber-500 to-yellow-500 rounded-3xl blur-lg opacity-20 group-hover:opacity-40 transition duration-700"></div>
+                <div class="relative bg-brand-dark border border-white/10 rounded-3xl overflow-hidden">
+                    <div class="flex flex-col lg:flex-row">
+                        <!-- Mockup Image -->
+                        <div class="lg:w-2/5 p-8 flex items-center justify-center bg-gradient-to-br from-orange-500/10 via-amber-500/5 to-transparent">
+                            <div class="relative">
+                                <div class="absolute inset-0 bg-orange-500/20 rounded-2xl blur-2xl"></div>
+                                <img src="n3bakers-mockup.png" alt="N3 Bakers Mobile App" class="relative w-full max-w-xs rounded-2xl shadow-2xl shadow-orange-500/10 hover:scale-105 transition-transform duration-500">
+                            </div>
+                        </div>
+                        <!-- Details -->
+                        <div class="lg:w-3/5 p-8 lg:p-12 flex flex-col justify-center">
+                            <div class="flex items-center gap-3 mb-4">
+                                <span class="text-3xl">🍰</span>
+                                <span class="px-3 py-1 bg-orange-500/20 text-orange-400 rounded-full text-xs font-bold uppercase tracking-wide">📱 Mobile Application</span>
+                                <span class="px-3 py-1 bg-green-500/20 text-green-400 rounded-full text-xs font-bold uppercase tracking-wide">Active Development</span>
+                            </div>
+                            <h4 class="text-3xl font-bold text-white mb-4 font-heading">N3 Bakers — Bakery Management Platform</h4>
+                            <p class="text-gray-400 leading-relaxed mb-6">A comprehensive bakery management system with a React Native (Expo) cross-platform mobile app and a Django REST API backend. Supports real-time order management, branch operations, inventory tracking, push notifications, and business analytics.</p>
+
+                            <!-- Tech Stack -->
+                            <div class="mb-6">
+                                <h5 class="text-white font-semibold text-sm uppercase tracking-wide mb-3 flex items-center gap-2">
+                                    <span class="w-2 h-2 bg-orange-400 rounded-full"></span>Tech Stack
+                                </h5>
+                                <div class="flex flex-wrap gap-2">
+                                    <span class="px-3 py-1.5 bg-yellow-500/15 text-yellow-300 rounded-lg text-sm border border-yellow-500/20">React Native</span>
+                                    <span class="px-3 py-1.5 bg-blue-500/15 text-blue-300 rounded-lg text-sm border border-blue-500/20">Expo</span>
+                                    <span class="px-3 py-1.5 bg-green-500/15 text-green-300 rounded-lg text-sm border border-green-500/20">Django</span>
+                                    <span class="px-3 py-1.5 bg-purple-500/15 text-purple-300 rounded-lg text-sm border border-purple-500/20">REST APIs</span>
+                                    <span class="px-3 py-1.5 bg-orange-500/15 text-orange-300 rounded-lg text-sm border border-orange-500/20">Firebase</span>
+                                    <span class="px-3 py-1.5 bg-cyan-500/15 text-cyan-300 rounded-lg text-sm border border-cyan-500/20">JavaScript</span>
+                                    <span class="px-3 py-1.5 bg-pink-500/15 text-pink-300 rounded-lg text-sm border border-pink-500/20">Python</span>
+                                </div>
+                            </div>
+
+                            <a href="https://github.com/Akhiljoji145/n3bakers" target="_blank" rel="noopener noreferrer"
+                                class="inline-flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-orange-500 to-amber-500 hover:from-orange-600 hover:to-amber-600 text-white rounded-full text-sm font-bold transition-all w-fit shadow-lg shadow-orange-500/20 hover:shadow-orange-500/40">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24" class="w-5 h-5">
+                                    <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
+                                </svg>
+                                View on GitHub
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Other Projects Section -->
+            <div class="mt-24">
+                <div class="flex flex-wrap justify-center gap-4 mb-16">
+                    <button class="filter-btn active px-6 py-2 rounded-full border border-white/10 hover:border-brand-primary transition-all text-sm font-medium" data-filter="all">All Projects</button>
+                    <button class="filter-btn px-6 py-2 rounded-full border border-white/10 hover:border-brand-primary transition-all text-sm font-medium" data-filter="mobile">Mobile Apps</button>
+                    <button class="filter-btn px-6 py-2 rounded-full border border-white/10 hover:border-brand-primary transition-all text-sm font-medium" data-filter="web">Web Systems</button>
+                    <button class="filter-btn px-6 py-2 rounded-full border border-white/10 hover:border-brand-primary transition-all text-sm font-medium" data-filter="fullstack">Full Stack</button>
+                </div>
+
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8" id="projects-grid">
+                    <!-- Project 1: E-bus Student Monitoring -->
+                    <div class="project-card glass-card rounded-2xl p-8 transition-all duration-300 hover:scale-105 reveal animate-[card-float_4s_ease-in-out_infinite]" data-category="mobile">
+                        <div class="flex justify-between items-start mb-6">
+                            <div class="w-12 h-12 bg-blue-500/20 rounded-xl flex items-center justify-center">
+                                <span class="text-2xl">🚌</span>
+                            </div>
+                            <span class="px-3 py-1 bg-blue-500/10 text-blue-400 rounded-full text-[10px] font-bold uppercase tracking-wider border border-blue-500/20">Mobile App</span>
+                        </div>
+                        <h5 class="text-xl font-bold text-white mb-1">E-bus Student Monitoring & Tracking</h5>
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-green-500/10 border border-green-500/20 mb-4">
+                            <span class="text-green-500 text-[10px]">✓</span>
+                            <span class="text-green-500 text-[10px] font-bold uppercase tracking-wider">Completed</span>
+                        </div>
+                        <p class="text-gray-400 text-sm leading-relaxed mb-6">A cross-platform mobile app for real-time tracking of school buses with GPS integration and enhanced transport safety.</p>
+                        
+                        <div class="mb-6">
+                            <p class="text-[10px] font-bold text-gray-500 uppercase tracking-widest mb-3">Tech Stack</p>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="px-2 py-1 bg-white/5 rounded text-xs text-gray-300">TypeScript</span>
+                                <span class="px-2 py-1 bg-white/5 rounded text-xs text-gray-300">React Native</span>
+                                <span class="px-2 py-1 bg-white/5 rounded text-xs text-gray-300">Python</span>
+                                <span class="px-2 py-1 bg-white/5 rounded text-xs text-gray-300">Django</span>
+                                <span class="px-2 py-1 bg-white/5 rounded text-xs text-gray-300">RestAPI</span>
+                            </div>
+                        </div>
+
+                        <ul class="space-y-2 mb-8 text-sm text-gray-400">
+                            <li class="flex items-center gap-2"><span class="text-blue-500 text-xs">✓</span> Live bus location tracking</li>
+                            <li class="flex items-center gap-2"><span class="text-blue-500 text-xs">✓</span> Student/parent interface</li>
+                            <li class="flex items-center gap-2"><span class="text-blue-500 text-xs">✓</span> Enhanced transport safety</li>
+                        </ul>
+
+                        <a href="https://github.com/Akhiljoji145/mobile-app" target="_blank" class="flex items-center gap-2 text-sm font-bold text-white hover:text-blue-400 transition-colors group">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24" class="w-5 h-5">
+                                <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
+                            </svg>
+                            View Code
+                            <span class="transform group-hover:translate-x-1 transition-transform">→</span>
+                        </a>
+                    </div>
+
+                    <!-- Project 2: E-Bus QR System -->
+                    <div class="project-card glass-card rounded-2xl p-8 transition-all duration-300 hover:scale-105 reveal animate-[card-float_4s_ease-in-out_infinite]" data-category="web" style="transition-delay: 0.1s; animation-delay: 0.5s;">
+                        <div class="flex justify-between items-start mb-6">
+                            <div class="w-12 h-12 bg-purple-500/20 rounded-xl flex items-center justify-center">
+                                <span class="text-2xl">📱</span>
+                            </div>
+                            <span class="px-3 py-1 bg-purple-500/10 text-purple-400 rounded-full text-[10px] font-bold uppercase tracking-wider border border-purple-500/20">Web & Tracking</span>
+                        </div>
+                        <h5 class="text-xl font-bold text-white mb-3">E-Bus QR & Geo-Footprint System</h5>
+                        <p class="text-gray-400 text-sm leading-relaxed mb-6">Web-based project using QR codes and geo-tracking to monitor students and generate automated alerts.</p>
+                        
+                        <div class="mb-6">
+                            <p class="text-[10px] font-bold text-gray-500 uppercase tracking-widest mb-3">Tech Stack</p>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="px-2 py-1 bg-white/5 rounded text-xs text-gray-300">Python</span>
+                                <span class="px-2 py-1 bg-white/5 rounded text-xs text-gray-300">Django</span>
+                                <span class="px-2 py-1 bg-white/5 rounded text-xs text-gray-300">HTML/CSS</span>
+                                <span class="px-2 py-1 bg-white/5 rounded text-xs text-gray-300">JavaScript</span>
+                                <span class="px-2 py-1 bg-white/5 rounded text-xs text-gray-300">SQLite</span>
+                            </div>
+                        </div>
+
+                        <ul class="space-y-2 mb-8 text-sm text-gray-400">
+                            <li class="flex items-center gap-2"><span class="text-purple-500 text-xs">✓</span> QR-based check-in system</li>
+                            <li class="flex items-center gap-2"><span class="text-purple-500 text-xs">✓</span> Geolocation alerts</li>
+                            <li class="flex items-center gap-2"><span class="text-purple-500 text-xs">✓</span> Live monitoring dashboard</li>
+                        </ul>
+
+                        <a href="https://github.com/Akhiljoji145/frontend" target="_blank" class="flex items-center gap-2 text-sm font-bold text-white hover:text-purple-400 transition-colors group">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24" class="w-5 h-5">
+                                <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
+                            </svg>
+                            View Code
+                            <span class="transform group-hover:translate-x-1 transition-transform">→</span>
+                        </a>
+                    </div>
+
+                    <!-- Project 3: Ecommerce Application -->
+                    <div class="project-card glass-card rounded-2xl p-8 transition-all duration-300 hover:scale-105 reveal animate-[card-float_4s_ease-in-out_infinite]" data-category="fullstack" style="transition-delay: 0.2s; animation-delay: 1s;">
+                        <div class="flex justify-between items-start mb-6">
+                            <div class="w-12 h-12 bg-green-500/20 rounded-xl flex items-center justify-center">
+                                <span class="text-2xl">🛒</span>
+                            </div>
+                            <span class="px-3 py-1 bg-green-500/10 text-green-400 rounded-full text-[10px] font-bold uppercase tracking-wider border border-green-500/20">Full Stack</span>
+                        </div>
+                        <h5 class="text-xl font-bold text-white mb-3">Ecommerce Application</h5>
+                        <p class="text-gray-400 text-sm leading-relaxed mb-6">Full-featured ecommerce platform built from scratch with product browsing, cart functionality, and user management.</p>
+                        
+                        <div class="mb-6">
+                            <p class="text-[10px] font-bold text-gray-500 uppercase tracking-widest mb-3">Tech Stack</p>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="px-2 py-1 bg-white/5 rounded text-xs text-gray-300">Python</span>
+                                <span class="px-2 py-1 bg-white/5 rounded text-xs text-gray-300">Django</span>
+                                <span class="px-2 py-1 bg-white/5 rounded text-xs text-gray-300">SQLite</span>
+                            </div>
+                        </div>
+
+                        <ul class="space-y-2 mb-8 text-sm text-gray-400">
+                            <li class="flex items-center gap-2"><span class="text-green-500 text-xs">✓</span> Product listing & browsing</li>
+                            <li class="flex items-center gap-2"><span class="text-green-500 text-xs">✓</span> Shopping cart system</li>
+                            <li class="flex items-center gap-2"><span class="text-green-500 text-xs">✓</span> User session management</li>
+                        </ul>
+
+                        <a href="https://github.com/Akhiljoji145" target="_blank" class="flex items-center gap-2 text-sm font-bold text-white hover:text-green-400 transition-colors group">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24" class="w-5 h-5">
+                                <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
+                            </svg>
+                            View Code
+                            <span class="transform group-hover:translate-x-1 transition-transform">→</span>
+                        </a>
+                    </div>
+
+                    <!-- Project 4: AgroConnect -->
+                    <div class="project-card glass-card rounded-2xl p-8 transition-all duration-300 hover:scale-105 reveal animate-[card-float_4s_ease-in-out_infinite]" data-category="fullstack" style="transition-delay: 0.3s; animation-delay: 1.5s;">
+                        <div class="flex justify-between items-start mb-6">
+                            <div class="w-12 h-12 bg-orange-500/20 rounded-xl flex items-center justify-center">
+                                <span class="text-2xl">🌾</span>
+                            </div>
+                            <span class="px-3 py-1 bg-orange-500/10 text-orange-400 rounded-full text-[10px] font-bold uppercase tracking-wider border border-orange-500/20">Agri-Tech</span>
+                        </div>
+                        <h5 class="text-xl font-bold text-white mb-3">AgroConnect Smart Platform</h5>
+                        <p class="text-gray-400 text-sm leading-relaxed mb-6">A unified platform connecting farmers and consumers for soil analysis, crop recommendations, and marketplace access.</p>
+                        
+                        <div class="mb-6">
+                            <p class="text-[10px] font-bold text-gray-500 uppercase tracking-widest mb-3">Tech Stack</p>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="px-2 py-1 bg-white/5 rounded text-xs text-gray-300">Python</span>
+                                <span class="px-2 py-1 bg-white/5 rounded text-xs text-gray-300">Django</span>
+                                <span class="px-2 py-1 bg-white/5 rounded text-xs text-gray-300">SQLite</span>
+                            </div>
+                        </div>
+
+                        <ul class="space-y-2 mb-8 text-sm text-gray-400">
+                            <li class="flex items-center gap-2"><span class="text-orange-500 text-xs">✓</span> Soil analysis & insights</li>
+                            <li class="flex items-center gap-2"><span class="text-orange-500 text-xs">✓</span> Farmer-consumer marketplace</li>
+                            <li class="flex items-center gap-2"><span class="text-orange-500 text-xs">✓</span> Inventory tracking system</li>
+                        </ul>
+
+                        <a href="https://github.com/Akhiljoji145/agroconnect" target="_blank" class="flex items-center gap-2 text-sm font-bold text-white hover:text-orange-400 transition-colors group">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24" class="w-5 h-5">
+                                <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
+                            </svg>
+                            View Code
+                            <span class="transform group-hover:translate-x-1 transition-transform">→</span>
+                        </a>
+                    </div>
+
+                    <!-- Project 5: Google Meet Clone -->
+                    <div class="project-card glass-card rounded-2xl p-8 transition-all duration-300 hover:scale-105 reveal animate-[card-float_4s_ease-in-out_infinite]" data-category="web" style="transition-delay: 0.4s; animation-delay: 2s;">
+                        <div class="flex justify-between items-start mb-6">
+                            <div class="w-12 h-12 bg-cyan-500/20 rounded-xl flex items-center justify-center">
+                                <span class="text-2xl">📹</span>
+                            </div>
+                            <span class="px-3 py-1 bg-cyan-500/10 text-cyan-400 rounded-full text-[10px] font-bold uppercase tracking-wider border border-cyan-500/20">WebRTC</span>
+                        </div>
+                        <h5 class="text-xl font-bold text-white mb-3">Google Meet Clone</h5>
+                        <p class="text-gray-400 text-sm leading-relaxed mb-6">A real-time video/audio communication platform featuring secure authentication and attention tracking.</p>
+                        
+                        <div class="mb-6">
+                            <p class="text-[10px] font-bold text-gray-500 uppercase tracking-widest mb-3">Tech Stack</p>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="px-2 py-1 bg-white/5 rounded text-xs text-gray-300">JavaScript</span>
+                                <span class="px-2 py-1 bg-white/5 rounded text-xs text-gray-300">WebRTC</span>
+                                <span class="px-2 py-1 bg-white/5 rounded text-xs text-gray-300">Django</span>
+                            </div>
+                        </div>
+
+                        <ul class="space-y-2 mb-8 text-sm text-gray-400">
+                            <li class="flex items-center gap-2"><span class="text-cyan-500 text-xs">✓</span> Real-time video/audio sync</li>
+                            <li class="flex items-center gap-2"><span class="text-cyan-500 text-xs">✓</span> Attention tracking module</li>
+                            <li class="flex items-center gap-2"><span class="text-cyan-500 text-xs">✓</span> Secure user sessions</li>
+                        </ul>
+
+                        <a href="https://github.com/Akhiljoji145/google-meet" target="_blank" class="flex items-center gap-2 text-sm font-bold text-white hover:text-cyan-400 transition-colors group">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24" class="w-5 h-5">
+                                <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
+                            </svg>
+                            View Code
+                            <span class="transform group-hover:translate-x-1 transition-transform">→</span>
+                        </a>
+                    </div>
+
+                    <!-- Project 6: Attention Tracking System -->
+                    <div class="project-card glass-card rounded-2xl p-8 transition-all duration-300 hover:scale-105 reveal animate-[card-float_4s_ease-in-out_infinite]" data-category="web" style="transition-delay: 0.5s; animation-delay: 2.5s;">
+                        <div class="flex justify-between items-start mb-6">
+                            <div class="w-12 h-12 bg-indigo-500/20 rounded-xl flex items-center justify-center">
+                                <span class="text-2xl">🧠</span>
+                            </div>
+                            <span class="px-3 py-1 bg-indigo-500/10 text-indigo-400 rounded-full text-[10px] font-bold uppercase tracking-wider border border-indigo-500/20">EdTech AI</span>
+                        </div>
+                        <h5 class="text-xl font-bold text-white mb-3">Attention Tracking System</h5>
+                        <p class="text-gray-400 text-sm leading-relaxed mb-6">Intelligent classroom management that tracks student engagement and detects inactivity using WebSockets.</p>
+                        
+                        <div class="mb-6">
+                            <p class="text-[10px] font-bold text-gray-500 uppercase tracking-widest mb-3">Tech Stack</p>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="px-2 py-1 bg-white/5 rounded text-xs text-gray-300">Python</span>
+                                <span class="px-2 py-1 bg-white/5 rounded text-xs text-gray-300">Flask/Django</span>
+                                <span class="px-2 py-1 bg-white/5 rounded text-xs text-gray-300">WebSockets</span>
+                            </div>
+                        </div>
+
+                        <ul class="space-y-2 mb-8 text-sm text-gray-400">
+                            <li class="flex items-center gap-2"><span class="text-indigo-500 text-xs">✓</span> Tab switching detection</li>
+                            <li class="flex items-center gap-2"><span class="text-indigo-500 text-xs">✓</span> Real-time engagement analytics</li>
+                            <li class="flex items-center gap-2"><span class="text-indigo-500 text-xs">✓</span> Classroom monitoring dashboard</li>
+                        </ul>
+
+                        <a href="https://github.com/Akhiljoji145/MainPrjct" target="_blank" class="flex items-center gap-2 text-sm font-bold text-white hover:text-indigo-400 transition-colors group">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24" class="w-5 h-5">
+                                <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
+                            </svg>
+                            View Code
+                            <span class="transform group-hover:translate-x-1 transition-transform">→</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Architecture Banner -->
+            <div class="mt-12 glass-card rounded-2xl p-8">
+                <h5 class="text-xl font-bold text-white mb-4 flex items-center gap-3">
+                    <span class="text-2xl">⚙️</span> System Architecture
+                </h5>
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div>
+                        <h6 class="text-orange-400 font-semibold text-sm uppercase tracking-wide mb-3">Frontend — Mobile App</h6>
+                        <ul class="space-y-2 text-gray-400 text-sm">
+                            <li class="flex items-start gap-2"><span class="text-orange-400 mt-0.5">▹</span>React Native with Expo framework</li>
+                            <li class="flex items-start gap-2"><span class="text-orange-400 mt-0.5">▹</span>Cross-platform (Android &amp; iOS)</li>
+                            <li class="flex items-start gap-2"><span class="text-orange-400 mt-0.5">▹</span>Modern UI with custom components</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h6 class="text-blue-400 font-semibold text-sm uppercase tracking-wide mb-3">Backend — REST API</h6>
+                        <ul class="space-y-2 text-gray-400 text-sm">
+                            <li class="flex items-start gap-2"><span class="text-blue-400 mt-0.5">▹</span>Django with REST framework</li>
+                            <li class="flex items-start gap-2"><span class="text-blue-400 mt-0.5">▹</span>Modular architecture (orders, inventory, analytics)</li>
+                            <li class="flex items-start gap-2"><span class="text-blue-400 mt-0.5">▹</span>Deployed on Vercel</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="min-h-screen py-24 relative overflow-hidden flex items-center bg-gradient-to-b from-brand-dark to-brand-dark/95 scroll-mt-20 reveal">
+        <!-- Contact Background: Moving Grid & Spotlight -->
+        <div class="absolute inset-0 overflow-hidden pointer-events-none -z-10">
+            <div class="absolute top-0 left-0 w-full h-full opacity-10" style="background-image: linear-gradient(#3b82f6 1px, transparent 1px), linear-gradient(90deg, #3b82f6 1px, transparent 1px); background-size: 50px 50px;"></div>
+            <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full h-full bg-blue-500/5 blur-[120px]"></div>
+        </div>
+
+        <div class="max-w-5xl mx-auto px-6 w-full">
+            <div class="text-center mb-16">
+                <h2 class="text-sm font-medium text-brand-primary tracking-widest uppercase mb-4">Get In Touch</h2>
+                <h3 class="text-4xl md:text-6xl font-bold font-heading mb-6">Let's Connect</h3>
+                <p class="text-gray-400 max-w-2xl mx-auto">Feel free to reach out for collaborations, opportunities, or just to say hello!</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
+                <!-- Email Card -->
+                <a href="mailto:akhiljoji1451@gmail.com"
+                    class="group relative bg-gradient-to-br from-white/10 to-white/5 backdrop-blur-xl border border-white/10 rounded-2xl p-8 hover:border-brand-primary/50 transition-all duration-300 hover:scale-105 text-center">
+                    <div
+                        class="w-16 h-16 mx-auto mb-4 bg-brand-primary/20 rounded-full flex items-center justify-center group-hover:bg-brand-primary/30 transition-colors">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+                            stroke="currentColor" class="w-8 h-8 text-brand-primary">
+                            <path stroke-linecap="round" stroke-linejoin="round"
+                                d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75" />
+                        </svg>
+                    </div>
+                    <h4 class="text-lg font-bold text-white mb-2">Email</h4>
+                    <p class="text-gray-400 text-sm break-all">akhiljoji1451@gmail.com</p>
+                </a>
+
+                <!-- LinkedIn Card -->
+                <a href="https://www.linkedin.com/in/akhiljoji/" target="_blank" rel="noopener noreferrer"
+                    class="group relative bg-gradient-to-br from-white/10 to-white/5 backdrop-blur-xl border border-white/10 rounded-2xl p-8 hover:border-blue-500/50 transition-all duration-300 hover:scale-105 text-center">
+                    <div
+                        class="w-16 h-16 mx-auto mb-4 bg-blue-500/20 rounded-full flex items-center justify-center group-hover:bg-blue-500/30 transition-colors">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24"
+                            class="w-8 h-8 text-blue-400">
+                            <path
+                                d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
+                        </svg>
+                    </div>
+                    <h4 class="text-lg font-bold text-white mb-2">LinkedIn</h4>
+                    <p class="text-gray-400 text-sm">Connect with me</p>
+                </a>
+
+                <!-- GitHub Card -->
+                <a href="https://github.com/Akhiljoji145" target="_blank" rel="noopener noreferrer"
+                    class="group relative bg-gradient-to-br from-white/10 to-white/5 backdrop-blur-xl border border-white/10 rounded-2xl p-8 hover:border-purple-500/50 transition-all duration-300 hover:scale-105 text-center">
+                    <div
+                        class="w-16 h-16 mx-auto mb-4 bg-purple-500/20 rounded-full flex items-center justify-center group-hover:bg-purple-500/30 transition-colors">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24"
+                            class="w-8 h-8 text-purple-400">
+                            <path
+                                d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z" />
+                        </svg>
+                    </div>
+                    <h4 class="text-lg font-bold text-white mb-2">GitHub</h4>
+                    <p class="text-gray-400 text-sm">View my code</p>
+                </a>
+
+                <!-- Phone Card -->
+                <a href="tel:+919567323468"
+                    class="group relative bg-gradient-to-br from-white/10 to-white/5 backdrop-blur-xl border border-white/10 rounded-2xl p-8 hover:border-green-500/50 transition-all duration-300 hover:scale-105 text-center">
+                    <div
+                        class="w-16 h-16 mx-auto mb-4 bg-green-500/20 rounded-full flex items-center justify-center group-hover:bg-green-500/30 transition-colors">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+                            stroke="currentColor" class="w-8 h-8 text-green-400">
+                            <path stroke-linecap="round" stroke-linejoin="round"
+                                d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z" />
+                        </svg>
+                    </div>
+                    <h4 class="text-lg font-bold text-white mb-2">Phone</h4>
+                    <p class="text-gray-400 text-sm">+91 9567323468</p>
+                </a>
+
+            </div>
+
+            <!-- Footer -->
+            <div class="text-center pt-12 border-t border-white/10">
+                <p class="text-gray-400">© 2026 Akhil Joji. Built with passion and code.</p>
+                <p class="text-gray-500 text-sm mt-2">MCA Student | Python Full Stack Developer Intern | React Native
+                    Cross
+                    platform Application Developer
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
