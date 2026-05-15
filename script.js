@@ -145,7 +145,6 @@ filterButtons.forEach(btn => {
 const typingTarget = document.getElementById('typing-text');
 const texts = [
     "MCA Student",
-    "Python Full Stack Developer Intern",
     "Web & Mobile App Developer",
     "React Native Specialist"
 ];
